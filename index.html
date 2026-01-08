@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div style="text-align: center; background-color: lightgreen;">
+
+    <div>   
+        <div>   
+        <h3> the weight</h3>
+        <input type="text" id="weight input">
+        </div>
+
+        <div>   
+            <h3> the height</h3>
+            <input type="text" id="height input">
+
+        <div>   
+        <button id="submit">  calculate </button>
+        <h4>BMI </h4>
+        <h3 type="text" id="sub-category"></h3>
+
+        </div>
+
+        </div>
+    </div>
+</body>
+
+
+<script>
+
+  document.getElementById("submit").addEventListener("click", function() {
+    var weight= document.getElementById("weight input").value;
+    var height= document.getElementById("height input").value;
+
+    var bmi=weight/(height*height);
+    document.getElementById("sub-category").innerText=bmi;
+
+    var bmiCategory="";
+    if (bmi < 18.5) {
+        bmiCategory = "Underweight: " + bmi.toFixed(2);
+    } else if (bmi >= 18.5 && bmi < 24.9) {
+        bmiCategory = "Normal weight: " + bmi.toFixed(2);
+    } else if (bmi >= 25 && bmi < 29.9) {
+        bmiCategory = "Overweight: " + bmi.toFixed(2);
+    } else {
+        bmiCategory = "Obesity: " + bmi.toFixed(2);
+    }   
+
+    document.getElementById("sub-category").innerText = bmiCategory;
+  });
+
+  
+
+ 
+    
+       
+
+
+
+</script>
+</html>
